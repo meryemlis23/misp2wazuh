@@ -1,0 +1,45 @@
+# ==== Secrets & credentials (NON NÉGOCIABLE) ====
+.env
+*.env
+!.env.example
+*.key
+*.pem
+*.crt
+*.p12
+secrets/
+credentials*
+*_apikey*
+*api_key*
+auth.json
+
+# ==== Config réelle (ne jamais committer les configs avec IP/tokens réels) ====
+ossec.conf
+*.real.conf
+*.local.conf
+
+# ==== Python ====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# ==== Logs & runtime ====
+*.log
+logs/
+*-retry-queue/
+*.inprocess
+
+# ==== Données sensibles / feeds sous licence ====
+data/feeds/
+data/real-iocs/
+*.ioc.raw
+
+# ==== OS / IDE ====
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

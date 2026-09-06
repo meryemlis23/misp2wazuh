@@ -73,21 +73,6 @@ Voir [`docs/roadmap.md`](docs/roadmap.md). En résumé :
 Instructions par phase dans [`docs/`](docs/). Prérequis : hôte de virtualisation,
 Docker, ~32 Go de RAM pour la stack complète (déployable par phases).
 
-## 🔐 Sécurité — à lire avant tout commit
 
-- **Aucun secret dans le code** : clé API MISP, tokens Shuffle/TheHive/Cortex,
-  mots de passe, IP réelles d'infra. Tout passe par `.env` (jamais committé).
-- Copier `.env.example` → `.env` et remplir localement.
-- Un secret committé par erreur : le supprimer **ne suffit pas** — réécrire
-  l'historique (`git filter-repo` / BFG) **et révoquer la clé**.
-- Ne pas redistribuer d'IoC bruts issus de feeds sous licence (abuse.ch, CIRCL…).
-  Utiliser les jeux synthétiques de `data/samples/`.
 
-## ⚠️ Avertissement
 
-Projet de laboratoire à but pédagogique. À déployer uniquement sur un réseau
-isolé et sur des systèmes dont vous avez la pleine autorisation.
-
-## 📄 Licence
-
-MIT — voir [`LICENSE`](LICENSE).

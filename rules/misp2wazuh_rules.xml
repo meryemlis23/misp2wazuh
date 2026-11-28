@@ -1,0 +1,82 @@
+<!--
+  misp2wazuh_rules.xml - MISP2Wazuh, phase 1 : detection par listes CDB alimentees par MISP.
+  A copier dans /var/ossec/etc/rules/ (proprietaire wazuh:wazuh, mode 660).
+
+  Plage d'IDs reservee au projet : 100200 - 100299.
+
+  Valeurs CDB ecrites par export_misp_cdb.py :
+    misp     -> IoC sans correspondance warninglist          -> niveau 12
+    misp_wl  -> IoC heberge sur une infrastructure partagee  -> niveau 7
+               (cloud, VPS, VPN, CDN : reel mais plus de risque de faux positif)
+
+  Le mapping MITRE ci-dessous est le mapping "par contexte" (2e temps du mapping en deux temps) :
+  il decrit ce que fait l'endpoint. La technique precise de l'IoC (galaxie MISP) sera ajoutee
+  par le script d'enrichissement custom-misp.py (phase 2).
+-->
+<group name="misp2wazuh,threat_intel,">
+
+  <!-- Sysmon EID 3 (regle parente 61605) : connexion reseau vers une IP connue de MISP -->
+  <rule id="100200" level="12">
+    <if_sid>61605</if_sid>
+    <list field="win.eventdata.destinationIp" lookup="address_match_key_value" check_value="^misp$">etc/lists/misp_ip</list>
+    <description>MISP2Wazuh: connexion vers une IP malveillante connue de MISP ($(win.eventdata.destinationIp):$(win.eventdata.destinationPort)) par $(win.eventdata.image)</description>
+    <mitre>
+      <id>T1071</id>
+    </mitre>
+    <group>misp_ioc,misp_ip,</group>
+  </rule>
+
+  <rule id="100201" level="7">
+    <if_sid>61605</if_sid>
+    <list field="win.eventdata.destinationIp" lookup="address_match_key_value" check_value="^misp_wl$">etc/lists/misp_ip</list>
+    <description>MISP2Wazuh: connexion vers une IP MISP hebergee sur une infrastructure partagee ($(win.eventdata.destinationIp)) par $(win.eventdata.image)</description>
+    <mitre>
+      <id>T1071</id>
+    </mitre>
+    <group>misp_ioc,misp_ip,misp_shared_infra,</group>
+  </rule>
+
+  <!-- Sysmon EID 22 (regle parente 61650) : requete DNS vers un domaine connu de MISP -->
+  <rule id="100202" level="12">
+    <if_sid>61650</if_sid>
+    <list field="win.eventdata.queryName" lookup="match_key_value" check_value="^misp$">etc/lists/misp_domain</list>
+    <description>MISP2Wazuh: resolution DNS d'un domaine malveillant connu de MISP ($(win.eventdata.queryName)) par $(win.eventdata.image)</description>
+    <mitre>
+      <id>T1071.004</id>
+    </mitre>
+    <group>misp_ioc,misp_domain,</group>
+  </rule>
+
+  <rule id="100203" level="7">
+    <if_sid>61650</if_sid>
+    <list field="win.eventdata.queryName" lookup="match_key_value" check_value="^misp_wl$">etc/lists/misp_domain</list>
+    <description>MISP2Wazuh: resolution DNS d'un domaine MISP present dans une warninglist ($(win.eventdata.queryName)) par $(win.eventdata.image)</description>
+    <mitre>
+      <id>T1071.004</id>
+    </mitre>
+    <group>misp_ioc,misp_domain,misp_shared_infra,</group>
+  </rule>
+
+  <!-- FIM (550 = fichier modifie, 554 = fichier ajoute) : empreinte connue de MISP.
+       Fonctionne deja sur l'agent Linux osboxes, sans Sysmon. -->
+  <rule id="100204" level="12">
+    <if_sid>550,554</if_sid>
+    <list field="syscheck.sha256_after" lookup="match_key">etc/lists/misp_sha256</list>
+    <description>MISP2Wazuh: fichier dont le SHA256 est connu de MISP : $(syscheck.path)</description>
+    <mitre>
+      <id>T1105</id>
+    </mitre>
+    <group>misp_ioc,misp_hash,</group>
+  </rule>
+
+  <rule id="100205" level="12">
+    <if_sid>550,554</if_sid>
+    <list field="syscheck.md5_after" lookup="match_key">etc/lists/misp_md5</list>
+    <description>MISP2Wazuh: fichier dont le MD5 est connu de MISP : $(syscheck.path)</description>
+    <mitre>
+      <id>T1105</id>
+    </mitre>
+    <group>misp_ioc,misp_hash,</group>
+  </rule>
+
+</group>

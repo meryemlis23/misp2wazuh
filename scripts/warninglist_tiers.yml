@@ -1,0 +1,45 @@
+# warninglist_tiers.yml - politique d'utilisation des warninglists MISP (MISP2Wazuh)
+#
+# Constat mesure le 28/11/2026 sur 15 845 IP "to_ids" :
+#   un filtrage sur TOUTES les warninglists exclut 40 % des IoC, dont 97 % a cause
+#   d'une seule liste (VPN / datacenters) et des hebergeurs VPS (DigitalOcean, Hetzner,
+#   Vultr, Leaseweb...) : precisement l'infrastructure louee par les attaquants pour leurs C2.
+#
+# D'ou deux niveaux :
+#   hard_exclude : listes "certainement benignes". Une correspondance EXCLUT l'IoC des CDB :
+#                  une alerte sur 8.8.8.8, 10.0.0.1 ou google.com ne serait jamais exploitable.
+#   tout le reste (cloud, VPS, VPN, CDN, tops 100k/1M...) est "soft" : l'IoC est GARDE avec
+#                  la valeur CDB "misp_wl" -> regle Wazuh de niveau plus bas + penalite de score.
+#
+# Les motifs sont des expressions regulieres Python, insensibles a la casse, appliquees au
+# NOM de la warninglist. On n'utilise ni les noms exacts ni les IDs : ils changent entre
+# versions de MISP (ex. la liste VPN a change de nom entre MISP 2.5.46 et la version courante).
+
+hard_exclude:
+  # --- Adresses reservees ou non routables ---------------------------------------------
+  - 'RFC ?1918'                 # reseaux prives
+  - 'RFC ?3849'                 # IPv6 de documentation
+  - 'RFC ?5735'                 # adresses IPv4 a usage special
+  - 'RFC ?6598'                 # CGNAT (100.64.0.0/10)
+  - 'RFC ?5771|multicast'       # multicast
+  - 'RFC ?6761'                 # noms de domaine reserves (.local, .test, .invalid...)
+
+  # --- Infrastructure Internet de base ---------------------------------------------------
+  - 'public DNS resolvers'      # 8.8.8.8, 1.1.1.1, 9.9.9.9...
+  - 'CRL and OCSP'              # verification de certificats (trafic legitime permanent)
+  - 'umbrella-blockpage'        # page de blocage Cisco Umbrella
+
+  # --- Domaines tres populaires (top 10 000 maximum) et domaines d'editeurs ---------------
+  # Les tops 20k a 1M restent "soft" : de nombreux domaines malveillants y figurent.
+  - '^Top (200|1000|1,000|2,000|5,000|5000|10K|10 000|10,000|10000) (website|domain|most-used)'
+  - 'known (google|microsoft) domains'
+  - 'Office 365 URLs'
+  - 'Windows 1[01] connection endpoints'
+  - 'Apple hosts'
+  - 'Second level TLDs'
+  - 'security providers/vendors blog'
+
+  # --- Hashes sans valeur de detection ----------------------------------------------------
+  - 'hashes for empty files'
+  - 'hashes with common false-positives'
+  - 'often included in IOC lists but are false positives'

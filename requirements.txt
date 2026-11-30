@@ -1,0 +1,4 @@
+# Dependances d'execution de scripts/export_misp_cdb.py
+# Sur Ubuntu : apt install python3-requests python3-yaml
+requests>=2.25
+PyYAML>=5.4

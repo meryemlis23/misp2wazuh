@@ -1,10 +1,10 @@
 # État d'avancement
 
-*Dernière mise à jour : 30/11/2026*
+*Dernière mise à jour : 30/11/2026 (après-midi)*
 
 | Phase | État |
 |---|---|
-| 0. Infrastructure (Wazuh, MISP, endpoints) | ~80 % — Wazuh et MISP opérationnels ; agent Windows + Sysmon à faire |
+| 0. Infrastructure (Wazuh, MISP, endpoints) | ✅ Wazuh, MISP, endpoint Linux, endpoint Windows + Sysmon (30/11) |
 | 1. Détection : export MISP → listes CDB → règles Wazuh | ✅ Déployée sur le lab (391 925 IoC, règles 100200–100205) ; validée de bout en bout sur la FIM Linux (30/11) |
 | 2. Enrichissement (`custom-misp.py` : scoring, MITRE, decay) | Données analysées, code à écrire |
 | 3. Création de cas dans TheHive | Pas commencé |
@@ -24,7 +24,7 @@ reference maps).
 | Agent Linux osboxes (ID 004) | 4.7.3 | 192.168.11.100 | ✅ actif, alertes remontées |
 | MISP (misp-docker) | 2.5.46 | `https://192.168.11.50:8443` | ✅ 419 813 attributs, 3 feeds, 225 warninglists |
 | Export MISP → CDB | 1.1.0 (dépôt : 1.1.1) | `/opt/misp2wazuh/` | ✅ cache rempli (298 972 valeurs) |
-| Agent Windows + Sysmon | — | — | ⏳ à installer (agent 4.8.2, la 4.14.1 est refusée par le manager) |
+| Agent Windows + Sysmon | 4.8.2 | DHCP | ✅ installés le 30/11 ; remontée des EID 3 et 22 à vérifier |
 
 ## Décisions de conception
 
@@ -42,6 +42,7 @@ reference maps).
 ## Reste à faire
 
 **Phase 1**
+- [x] Tests automatisés + intégration continue (GitHub Actions)
 - [x] Dry-run sur le lab, correction (v1.1), export réel
 - [x] Listes dans `ossec.conf`, règles installées, manager redémarré
 - [x] Test de bout en bout : alerte 100204 sur osboxes (IoC de test, événement MISP n° 1836) — 30/11, après correction des noms de champs FIM
@@ -49,7 +50,8 @@ reference maps).
 - [x] Valeurs `--batch-size 2000 --wl-timeout 300` appliquées sur le lab via le service systemd (script déployé : v1.1.0)
 
 **Infrastructure**
-- [ ] Agent Windows 4.8.2 + Sysmon (journaliser les connexions réseau EID 3), tests 100200/100202
+- [x] Agent Windows 4.8.2 + Sysmon (30/11)
+- [ ] Vérifier la remontée des événements Sysmon 3 et 22, puis tests de bout en bout 100200–100203
 - [ ] Supprimer les agents fantômes
 - [ ] Passer osboxes en UTC
 - [ ] Confirmer `TimeoutStartSec=300` sur wazuh-indexer

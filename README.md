@@ -35,6 +35,11 @@ plutôt qu'un simple appel d'API.
 
 Détails : [`metrics/`](metrics/).
 
+Test de bout en bout (30/11/2026) : un IoC de test créé dans MISP, exporté dans les listes CDB,
+déclenche l'alerte 100204 (niveau 12) dès que le fichier correspondant apparaît sur un endpoint.
+
+![Alerte 100204 dans le dashboard Wazuh](docs/screenshots/2026-11-30/02-dashboard-threat-hunting-alerte-100204.png)
+
 ## 🧱 Stack (version 1)
 
 | Brique            | Rôle                                    |
@@ -92,7 +97,7 @@ misp2wazuh/
 
 Voir [`docs/roadmap.md`](docs/roadmap.md). En résumé :
 
-1. **Phase 1 — Détection de masse** : export MISP → listes CDB → règles Wazuh ✅ (test de bout en bout en cours)
+1. **Phase 1 — Détection de masse** : export MISP → listes CDB → règles Wazuh ✅ (validée de bout en bout sur la FIM Linux ; règles réseau à tester avec Windows + Sysmon)
 2. **Phase 2 — Enrichissement** : `custom-misp.py` (score, decay, MITRE)
 3. **Phase 3 — Investigation** : création d'alertes et de cas dans TheHive 5
 4. **Phase 4 — Cycle complet** : sightings TheHive → MISP, tableau de bord, démo

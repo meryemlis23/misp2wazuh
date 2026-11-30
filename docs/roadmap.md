@@ -12,7 +12,8 @@ Shuffle et Cortex retirés ; QRadar prévu en version 2.*
 ## Phase 1 — Détection de masse (listes CDB)
 - [x] `export_misp_cdb.py` : export `to_ids`, normalisation, warninglists à deux niveaux, cache, reprise, audit, métriques
 - [x] Listes CDB déclarées dans `ossec.conf` + règles 100200–100205
-- [ ] Validation de bout en bout (FIM sur Linux, puis DNS et connexion réseau sur Windows)
+- [x] Validation de bout en bout sur la FIM Linux (alerte 100204, 30/11)
+- [ ] Validation de bout en bout DNS et connexion réseau sur Windows (règles 100200–100203)
 - [ ] Planification horaire
 
 ## Phase 2 — Enrichissement

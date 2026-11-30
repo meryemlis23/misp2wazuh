@@ -61,8 +61,8 @@
        Fonctionne deja sur l'agent Linux osboxes, sans Sysmon. -->
   <rule id="100204" level="12">
     <if_sid>550,554</if_sid>
-    <list field="syscheck.sha256_after" lookup="match_key">etc/lists/misp_sha256</list>
-    <description>MISP2Wazuh: fichier dont le SHA256 est connu de MISP : $(syscheck.path)</description>
+    <list field="sha256" lookup="match_key">etc/lists/misp_sha256</list>
+    <description>MISP2Wazuh: fichier dont le SHA256 est connu de MISP : $(file)</description>
     <mitre>
       <id>T1105</id>
     </mitre>
@@ -71,8 +71,8 @@
 
   <rule id="100205" level="12">
     <if_sid>550,554</if_sid>
-    <list field="syscheck.md5_after" lookup="match_key">etc/lists/misp_md5</list>
-    <description>MISP2Wazuh: fichier dont le MD5 est connu de MISP : $(syscheck.path)</description>
+    <list field="md5" lookup="match_key">etc/lists/misp_md5</list>
+    <description>MISP2Wazuh: fichier dont le MD5 est connu de MISP : $(file)</description>
     <mitre>
       <id>T1105</id>
     </mitre>

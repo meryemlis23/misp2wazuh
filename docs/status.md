@@ -1,11 +1,11 @@
 # État d'avancement
 
-*Dernière mise à jour : 29/11/2026*
+*Dernière mise à jour : 30/11/2026*
 
 | Phase | État |
 |---|---|
 | 0. Infrastructure (Wazuh, MISP, endpoints) | ~80 % — Wazuh et MISP opérationnels ; agent Windows + Sysmon à faire |
-| 1. Détection : export MISP → listes CDB → règles Wazuh | ✅ Déployée sur le lab (391 925 IoC, règles 100200–100205) ; test de bout en bout en cours |
+| 1. Détection : export MISP → listes CDB → règles Wazuh | ✅ Déployée sur le lab (391 925 IoC, règles 100200–100205) ; validée de bout en bout sur la FIM Linux (30/11) |
 | 2. Enrichissement (`custom-misp.py` : scoring, MITRE, decay) | Données analysées, code à écrire |
 | 3. Création de cas dans TheHive | Pas commencé |
 | 4. Boucle de retour vers MISP (sightings) | Prérequis prêt (compte API avec `perm_sighting`) |
@@ -44,7 +44,7 @@ reference maps).
 **Phase 1**
 - [x] Dry-run sur le lab, correction (v1.1), export réel
 - [x] Listes dans `ossec.conf`, règles installées, manager redémarré
-- [ ] Test de bout en bout : alerte 100204 sur osboxes (IoC de test, événement MISP n° 1836)
+- [x] Test de bout en bout : alerte 100204 sur osboxes (IoC de test, événement MISP n° 1836) — 30/11, après correction des noms de champs FIM
 - [ ] Planification horaire (timer systemd)
 - [ ] Déployer la v1.1.1 sur le lab (valeurs par défaut `--batch-size 2000 --wl-timeout 300`)
 

@@ -65,11 +65,27 @@ n'était pas terminé lors du premier dry-run.
 - Second export avec cache plein : étape warninglists en **4 s**, seule `misp_sha256` modifiée
   (IoC de test), redémarrage automatique du manager après validation de la configuration.
 
-## 5. Test de bout en bout (en cours)
+## 5. Test de bout en bout (30/11) ✅
 
 - Événement MISP n° 1836 « MISP2Wazuh - test de bout en bout (IoC inoffensif) » : SHA256
   `1de25a148d093776cf35f1f7c6ef9bea5e39710d3c3931e99e2df2b9167691f7` d'un fichier texte connu
-  (`printf 'MISP2Wazuh - fichier de test inoffensif\n'`), `to_ids` activé.
+  (`printf 'MISP2Wazuh - fichier de test inoffensif\n'`), `to_ids` activé. Le contenu étant fixé,
+  l'empreinte est identique sur toutes les VMs : rien à copier de l'une à l'autre.
 - Exporté dans `misp_sha256` (`1de25a14…91f7:misp`), manager redémarré.
-- Reste : dossier surveillé en temps réel par la FIM sur osboxes, création du fichier, vérification
-  de l'alerte **100204**.
+- Sur osboxes : `<directories realtime="yes" check_all="yes">/root/m2w-test</directories>` dans
+  `<syscheck>`, redémarrage de l'agent, attente du log `6012` (FIM temps réel démarrée), création du fichier.
+- **Premier essai : aucune alerte 100204.** L'IoC était dans la liste et la FIM avait vu le fichier :
+  le défaut était dans les règles. Pendant l'évaluation, le décodeur FIM expose les champs sous les
+  noms `file`, `md5`, `sha256` (`src/analysisd/decoders/syscheck.c`) ; `syscheck.sha256_after` et
+  `syscheck.path` n'existent que dans le JSON de l'alerte finale. Correction des règles 100204/100205
+  (`field="sha256"`, `field="md5"`, `$(file)`), redémarrage, suppression puis recréation du fichier.
+- **Second essai : alerte 100204**, niveau 12, agent `osboxes`, `/root/m2w-test/test-ioc.txt`,
+  SHA256 `1de25a14…`, MITRE T1105, 30/11/2026 00:33:42 UTC
+  ([terminal](../screenshots/2026-11-30/01-test-bout-en-bout-alerte-100204.png),
+  [dashboard Threat Hunting](../screenshots/2026-11-30/02-dashboard-threat-hunting-alerte-100204.png) :
+  1 alerte de niveau ≥ 12, groupes `misp2wazuh`, `misp_hash`, `misp_ioc`, `threat_intel`).
+- Remarque : `grep` traite `alerts.json` comme un fichier binaire (octets non textuels dans certains
+  événements) ; utiliser `grep -a`.
+
+La chaîne MISP → export → liste CDB → règle Wazuh → alerte est validée pour les hashes (FIM Linux).
+Restent les règles réseau (Sysmon EID 3 et 22), qui nécessitent l'endpoint Windows.

@@ -8,9 +8,9 @@ communiquer entre elles tout en gardant l'accès Internet.
 
 | Hôte | Rôle | IP | Notes |
 |------|------|-----|-------|
-| ubuntu | Serveur Wazuh (manager+indexer+dashboard) 4.8.2 | 192.168.11.50 | IP statique (netplan) |
-| osboxes | Endpoint Linux + agent Wazuh 4.7.3 | 192.168.11.51 | à figer en statique |
-| windows | Endpoint Windows (à connecter) | 192.168.11.5x | — |
+| ubuntu | Serveur Wazuh 4.8.2 (manager+indexer+dashboard) + MISP 2.5.46 (Docker, port 8443) | 192.168.11.50 | IP statique (netplan) |
+| osboxes | Endpoint Linux + agent Wazuh 4.7.3 | 192.168.11.100 | DHCP (IP statique .51 prévue) |
+| windows | Endpoint Windows + agent Wazuh 4.8.2 + Sysmon | DHCP | connecté le 30/11/2026 |
 
 ## Piège rencontré & résolution
 

@@ -1,0 +1,115 @@
+{
+  "version": "1.1.0",
+  "timestamp": "2026-11-29T23:45:19.982940+00:00",
+  "duree_s": 244.9,
+  "dry_run": false,
+  "attributs_misp": 419814,
+  "rejets_normalisation": {
+    "ip_non_routable": 17,
+    "cidr_non_supporte": 3,
+    "domaine_invalide": 2
+  },
+  "warninglists": {
+    "cache": "valide",
+    "empreinte": "c2904a6d3ec1",
+    "valeurs_api": 298972,
+    "deja_en_cache": 298972,
+    "verifiees_ce_passage": 0,
+    "non_verifiees": 0,
+    "attente_misp_s": 0,
+    "lots_decoupes": 0,
+    "duree_s": 4.0,
+    "hashes_verifies_localement": 93013,
+    "valeurs_touchees": 45142
+  },
+  "listes": {
+    "misp_ip": {
+      "candidats": 29703,
+      "exclus_hard": 13,
+      "gardes_soft": 11261,
+      "gardes_clean": 18429,
+      "dont_sous_domaines_gardes": 0,
+      "dont_non_verifies": 0,
+      "ecrits": 29690,
+      "precedent": 29690
+    },
+    "misp_domain": {
+      "candidats": 269270,
+      "exclus_hard": 45,
+      "gardes_soft": 33818,
+      "gardes_clean": 235407,
+      "dont_sous_domaines_gardes": 17283,
+      "dont_non_verifies": 0,
+      "ecrits": 269225,
+      "precedent": 269225
+    },
+    "misp_md5": {
+      "candidats": 35973,
+      "exclus_hard": 1,
+      "gardes_soft": 0,
+      "gardes_clean": 35972,
+      "dont_sous_domaines_gardes": 0,
+      "dont_non_verifies": 0,
+      "ecrits": 35972,
+      "precedent": 35972
+    },
+    "misp_sha1": {
+      "candidats": 23484,
+      "exclus_hard": 1,
+      "gardes_soft": 0,
+      "gardes_clean": 23483,
+      "dont_sous_domaines_gardes": 0,
+      "dont_non_verifies": 0,
+      "ecrits": 23483,
+      "precedent": 23483
+    },
+    "misp_sha256": {
+      "candidats": 33556,
+      "exclus_hard": 0,
+      "gardes_soft": 4,
+      "gardes_clean": 33552,
+      "dont_sous_domaines_gardes": 0,
+      "dont_non_verifies": 0,
+      "ecrits": 33556,
+      "precedent": 33555
+    }
+  },
+  "top_warninglists_hard": {
+    "Top 10,000 domains from Cloudflare Radar": 18,
+    "Second level TLDs as known by Mozilla Foundation": 18,
+    "Top 10K most-used sites from Tranco": 13,
+    "Top 10000 websites from Majestic Million": 11,
+    "Top 5,000 domains from Cloudflare Radar": 10,
+    "List of known IPv4 public DNS resolvers": 8,
+    "Top 10 000 websites from Cisco Umbrella": 7,
+    "Top 2,000 domains from Cloudflare Radar": 5,
+    "List of RFC 5735 CIDR blocks": 4,
+    "List of RFC 5771 multicast CIDR blocks": 4,
+    "List of known public DNS resolvers expressed as hostname": 4,
+    "Top 5000 websites from Cisco Umbrella": 3,
+    "Top 1,000 domains from Cloudflare Radar": 3,
+    "Top 1000 website from Alexa": 2,
+    "Hashes that are often included in IOC lists but are false positives.": 2
+  },
+  "top_warninglists_soft": {
+    "Top 1,000,000 most-used sites from Tranco": 33101,
+    "Top 10K most-used sites from Tranco": 17267,
+    "List of known dynamic DNS domains": 12192,
+    "Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters": 10751,
+    "List of LOTS (Living Off Trusted Sites) Project Domains": 4048,
+    "List of known Amazon AWS IP address ranges": 2510,
+    "List of disposable email domains": 1982,
+    "List of known DigitalOcean IP address ranges": 781,
+    "List of known Hetzner IP address ranges": 494,
+    "Top 1,000,000 domains from Cloudflare Radar": 456,
+    "List of known Vultr IP address ranges": 348,
+    "List of known Leaseweb IP address ranges": 333,
+    "List of known Tencent Cloud IP address ranges": 332,
+    "List of known GoDaddy IP address ranges": 291,
+    "List of known Alibaba Cloud IP address ranges": 291
+  },
+  "listes_modifiees": [
+    "misp_sha256"
+  ],
+  "garde_fou": []
+}

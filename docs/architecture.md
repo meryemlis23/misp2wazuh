@@ -15,12 +15,15 @@
      l'API MISP pour le contexte profond (galaxies, ATT&CK, event lié, TLP).
 3. **Scoring** : `to_ids`, decay, confiance de l'event, warninglists -> score de
    priorité. En dessous du seuil, on n'alerte pas.
-4. **Shuffle (SOAR)** orchestre : reçoit l'alerte enrichie, applique la logique
-   de réponse, crée un cas dans TheHive.
-5. **Cortex** exécute ses analyzers sur les observables (MISP, VirusTotal…).
-6. **TheHive** : l'analyste investigue le cas. Réponse active possible via Shuffle
-   (blocage IP, notification).
-7. **Boucle retour** : indicateur confirmé -> réinjecté dans MISP (dé-dup).
+4. **TheHive** : au-dessus du seuil, `custom-misp.py` crée une alerte TheHive avec
+   ses observables ; l'analyste investigue le cas.
+5. **Boucle retour** : à la clôture du cas, un sighting vrai / faux positif est
+   envoyé à MISP et alimente le score des détections suivantes.
+
+> Révision du 29/11/2026 : Shuffle (SOAR) et Cortex sont retirés de la version 1
+> (ressources du lab, aucun apport aux différenciateurs du projet). Une version 2
+> avec **QRadar** réutilisera l'export MISP et sa politique warninglists, avec une
+> sortie vers les reference sets / reference maps QRadar.
 
 ## Séparation des responsabilités
 
@@ -28,10 +31,10 @@
 |-----------------|-------------------|----------------------------------------|
 | Détection       | Wazuh             | Télémétrie, règles, alertes            |
 | Renseignement   | MISP              | IoC, feeds, warninglists, decay        |
+| Export          | export_misp_cdb.py | IoC `to_ids` → listes CDB, politique warninglists, cache, audit |
 | Matching masse  | Wazuh CDB lists   | Correspondance rapide déterministe     |
-| Enrichissement  | custom-misp.py    | Contexte profond via API MISP          |
-| Orchestration   | Shuffle           | Workflows, scoring, réponse active     |
-| Investigation   | TheHive + Cortex  | Cas, observables, analyzers            |
+| Enrichissement  | custom-misp.py    | Contexte profond via API MISP, score, MITRE |
+| Investigation   | TheHive           | Cas, observables, clôture vrai/faux positif |
 
 ## Principe directeur
 

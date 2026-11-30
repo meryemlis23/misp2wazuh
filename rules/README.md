@@ -1,7 +1,20 @@
 # Règles Wazuh custom
 
-Règles déclenchant l'intégration MISP et levant les alertes enrichies.
-À placer côté manager dans `/var/ossec/etc/rules/`.
+[`misp2wazuh_rules.xml`](misp2wazuh_rules.xml) — à installer dans `/var/ossec/etc/rules/`
+(`wazuh:wazuh`, mode 660). Plage d'IDs réservée au projet : **100200–100299**.
 
-- Règle de déclenchement (ex. Sysmon DNS query, ID 22)
-- Règle "IoC found" avec sévérité graduée selon le score
+| ID | Niveau | Déclencheur (règle parente) | Correspondance | MITRE (contexte) |
+|---|---|---|---|---|
+| 100200 | 12 | Sysmon EID 3, connexion réseau (61605) | `win.eventdata.destinationIp` dans `misp_ip`, valeur `misp` | T1071 |
+| 100201 | 7 | Sysmon EID 3 (61605) | idem, valeur `misp_wl` (infrastructure partagée) | T1071 |
+| 100202 | 12 | Sysmon EID 22, requête DNS (61650) | `win.eventdata.queryName` dans `misp_domain`, valeur `misp` | T1071.004 |
+| 100203 | 7 | Sysmon EID 22 (61650) | idem, valeur `misp_wl` | T1071.004 |
+| 100204 | 12 | FIM, fichier modifié/ajouté (550, 554) | `syscheck.sha256_after` dans `misp_sha256` | T1105 |
+| 100205 | 12 | FIM (550, 554) | `syscheck.md5_after` dans `misp_md5` | T1105 |
+
+Les règles parentes ont été vérifiées dans le ruleset officiel de Wazuh 4.8.2.
+Le mapping MITRE décrit le comportement observé sur l'endpoint ; la technique précise de l'IoC
+(galaxie MISP) sera ajoutée par l'enrichissement (`scripts/custom-misp.py`).
+
+Installation et validation : [`docs/installation-phase1.md`](../docs/installation-phase1.md).
+Toujours lancer `/var/ossec/bin/wazuh-analysisd -t` avant de redémarrer le manager.

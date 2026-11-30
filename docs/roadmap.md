@@ -14,7 +14,7 @@ Shuffle et Cortex retirés ; QRadar prévu en version 2.*
 - [x] Listes CDB déclarées dans `ossec.conf` + règles 100200–100205
 - [x] Validation de bout en bout sur la FIM Linux (alerte 100204, 30/11)
 - [ ] Validation de bout en bout DNS et connexion réseau sur Windows (règles 100200–100203)
-- [ ] Planification horaire
+- [x] Planification horaire (timer systemd)
 
 ## Phase 2 — Enrichissement
 - [ ] `custom-misp.py` déclenché par les alertes `misp_ioc` (bloc `<integration>`)

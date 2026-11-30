@@ -45,8 +45,8 @@ reference maps).
 - [x] Dry-run sur le lab, correction (v1.1), export réel
 - [x] Listes dans `ossec.conf`, règles installées, manager redémarré
 - [x] Test de bout en bout : alerte 100204 sur osboxes (IoC de test, événement MISP n° 1836) — 30/11, après correction des noms de champs FIM
-- [ ] Planification horaire (timer systemd)
-- [ ] Déployer la v1.1.1 sur le lab (valeurs par défaut `--batch-size 2000 --wl-timeout 300`)
+- [x] Planification horaire (timer systemd, [`deploy/systemd/`](../deploy/systemd/)) — 30/11
+- [x] Valeurs `--batch-size 2000 --wl-timeout 300` appliquées sur le lab via le service systemd (script déployé : v1.1.0)
 
 **Infrastructure**
 - [ ] Agent Windows 4.8.2 + Sysmon (journaliser les connexions réseau EID 3), tests 100200/100202

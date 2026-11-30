@@ -77,6 +77,7 @@ misp2wazuh/
 ├── docs/
 │   ├── architecture.md, roadmap.md, status.md
 │   ├── installation-phase1.md   # Déploiement de l'export et des règles
+│   ├── test-bout-en-bout.md     # Procédure de validation avec un IoC de test
 │   ├── adr/                     # Décisions d'architecture (ADR)
 │   ├── journal/                 # Journal de bord des sessions de lab
 │   └── screenshots/             # Captures (secrets masqués)
@@ -89,6 +90,7 @@ misp2wazuh/
 ├── decoders/                    # Décodeurs Wazuh custom
 ├── sysmon/                      # Config Sysmon de référence
 ├── data/samples/                # Jeux d'IoC SYNTHÉTIQUES (aucun feed sous licence)
+├── deploy/systemd/               # Service + timer de l'export horaire
 ├── metrics/                     # Mesures et données brutes
 ├── shuffle-workflows/, cortex/  # Hors périmètre de la version 1
 ```
@@ -105,7 +107,8 @@ Voir [`docs/roadmap.md`](docs/roadmap.md). En résumé :
 
 ## ⚙️ Installation
 
-Phase 1 : [`docs/installation-phase1.md`](docs/installation-phase1.md).
+Phase 1 : [`docs/installation-phase1.md`](docs/installation-phase1.md) ·
+test de bout en bout : [`docs/test-bout-en-bout.md`](docs/test-bout-en-bout.md).
 Prérequis : hôte de virtualisation, Docker, ~16 Go de RAM pour Wazuh + MISP
 (TheHive sur une VM séparée).
 

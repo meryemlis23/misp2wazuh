@@ -1,0 +1,10 @@
+[Unit]
+Description=MISP2Wazuh - export horaire des IoC MISP vers Wazuh
+
+[Timer]
+OnBootSec=20min
+OnUnitActiveSec=1h
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

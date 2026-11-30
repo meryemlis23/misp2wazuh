@@ -81,7 +81,9 @@ n'était pas terminé lors du premier dry-run.
   (`field="sha256"`, `field="md5"`, `$(file)`), redémarrage, suppression puis recréation du fichier.
 - **Second essai : alerte 100204**, niveau 12, agent `osboxes`, `/root/m2w-test/test-ioc.txt`,
   SHA256 `1de25a14…`, MITRE T1105, 30/11/2026 00:33:42 UTC
-  ([capture](../screenshots/2026-11-30/01-test-bout-en-bout-alerte-100204.png)).
+  ([terminal](../screenshots/2026-11-30/01-test-bout-en-bout-alerte-100204.png),
+  [dashboard Threat Hunting](../screenshots/2026-11-30/02-dashboard-threat-hunting-alerte-100204.png) :
+  1 alerte de niveau ≥ 12, groupes `misp2wazuh`, `misp_hash`, `misp_ioc`, `threat_intel`).
 - Remarque : `grep` traite `alerts.json` comme un fichier binaire (octets non textuels dans certains
   événements) ; utiliser `grep -a`.
 

@@ -35,6 +35,11 @@ plutôt qu'un simple appel d'API.
 
 Détails : [`metrics/`](metrics/).
 
+Test de bout en bout (30/11/2026) : un IoC de test créé dans MISP, exporté dans les listes CDB,
+déclenche l'alerte 100204 (niveau 12) dès que le fichier correspondant apparaît sur un endpoint.
+
+![Alerte 100204 dans le dashboard Wazuh](docs/screenshots/2026-11-30/02-dashboard-threat-hunting-alerte-100204.png)
+
 ## 🧱 Stack (version 1)
 
 | Brique            | Rôle                                    |

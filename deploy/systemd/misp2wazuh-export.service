@@ -1,0 +1,15 @@
+[Unit]
+Description=MISP2Wazuh - export des IoC MISP vers les listes CDB Wazuh
+After=network-online.target docker.service wazuh-manager.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/misp2wazuh/export_misp_cdb.py --restart-manager --log-format json --batch-size 2000 --wl-timeout 300
+TimeoutStartSec=2h
+Nice=10
+IOSchedulingClass=idle
+ProtectSystem=full
+ProtectHome=read-only
+PrivateTmp=true
+NoNewPrivileges=true

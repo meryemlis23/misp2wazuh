@@ -112,4 +112,33 @@ python3 /opt/misp2wazuh/export_misp_cdb.py --restart-manager
 
 Avec le cache rempli, l'étape warninglists prend quelques secondes ; le manager n'est redémarré
 que si une liste a changé, et seulement après validation de la configuration.
-Planification horaire (timer systemd) : à venir.
+
+## 8. Planification horaire (timer systemd)
+
+Unités : [`deploy/systemd/`](../deploy/systemd/).
+
+```bash
+install -m 644 deploy/systemd/misp2wazuh-export.service deploy/systemd/misp2wazuh-export.timer /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now misp2wazuh-export.timer
+```
+
+| Choix | Raison |
+|---|---|
+| `OnBootSec=20min` puis `OnUnitActiveSec=1h` | Laisser Wazuh, l'indexer et MISP démarrer avant le premier export (l'indexer tombait en timeout quand tout démarrait en même temps) |
+| `RandomizedDelaySec=5min` | Éviter de toujours tomber à la même minute que d'autres tâches |
+| `Type=oneshot` | Une exécution ne démarre jamais tant que la précédente n'est pas terminée |
+| `--restart-manager` | Redémarrage de Wazuh uniquement si une liste a changé, après `wazuh-analysisd -t` |
+| `--log-format json` | Une ligne JSON par événement dans journald |
+| `Nice=10`, `IOSchedulingClass=idle` | Ne pas ralentir MISP ni Wazuh |
+| `ProtectSystem=full`, `ProtectHome=read-only`, `PrivateTmp`, `NoNewPrivileges` | Le script n'écrit que dans `/var` ; `/usr`, `/etc` et `/home` lui sont inutiles en écriture |
+
+Suivi :
+
+```bash
+systemctl list-timers misp2wazuh-export.timer --no-pager
+journalctl -u misp2wazuh-export -n 20 --no-pager
+cat /var/log/misp2wazuh/export_metrics.json
+```
+
+Exécution immédiate (test) : `systemctl start misp2wazuh-export.service`.

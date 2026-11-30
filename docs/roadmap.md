@@ -7,7 +7,7 @@ Shuffle et Cortex retirés ; QRadar prévu en version 2.*
 - [x] Wazuh all-in-one (manager + indexer + dashboard)
 - [x] MISP via Docker + feeds OSINT (CIRCL, Botvrij.eu, abuse.ch Feodo), warninglists, compte API dédié
 - [x] Endpoint Linux avec agent Wazuh
-- [ ] Endpoint Windows avec agent Wazuh 4.8.2 + Sysmon
+- [x] Endpoint Windows avec agent Wazuh 4.8.2 + Sysmon (30/11)
 
 ## Phase 1 — Détection de masse (listes CDB)
 - [x] `export_misp_cdb.py` : export `to_ids`, normalisation, warninglists à deux niveaux, cache, reprise, audit, métriques
@@ -15,6 +15,7 @@ Shuffle et Cortex retirés ; QRadar prévu en version 2.*
 - [x] Validation de bout en bout sur la FIM Linux (alerte 100204, 30/11)
 - [ ] Validation de bout en bout DNS et connexion réseau sur Windows (règles 100200–100203)
 - [x] Planification horaire (timer systemd)
+- [x] Tests automatisés (faux serveur MISP) + intégration continue
 
 ## Phase 2 — Enrichissement
 - [ ] `custom-misp.py` déclenché par les alertes `misp_ioc` (bloc `<integration>`)

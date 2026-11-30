@@ -59,7 +59,7 @@ voir [`docs/status.md`](docs/status.md).
 
 Détails : [`metrics/`](metrics/).
 
-Test de bout en bout (30/11/2026) : un IoC de test créé dans MISP, exporté dans les listes CDB,
+Test de bout en bout  : un IoC de test créé dans MISP, exporté dans les listes CDB,
 déclenche l'alerte 100204 (niveau 12) dès que le fichier correspondant apparaît sur un endpoint
 ([procédure](docs/test-bout-en-bout.md)).
 
@@ -128,18 +128,12 @@ misp2wazuh/
 
 Voir [`docs/roadmap.md`](docs/roadmap.md). En résumé :
 
-1. **Phase 1 — Détection de masse** : export MISP → listes CDB → règles Wazuh ✅
-   (validée de bout en bout sur la FIM Linux ; règles réseau à tester sur l'endpoint Windows)
-2. **Phase 2 — Enrichissement** : `custom-misp.py` (score, decay, MITRE)
-3. **Phase 3 — Investigation** : création d'alertes et de cas dans TheHive 5
-4. **Phase 4 — Cycle complet** : sightings TheHive → MISP, tableau de bord, démo
-5. **Version 2** : QRadar (reference sets / reference maps)
 
 ## ⚙️ Installation et tests
 
 - Déploiement de la phase 1 : [`docs/installation-phase1.md`](docs/installation-phase1.md)
 - Validation sur le lab : [`docs/test-bout-en-bout.md`](docs/test-bout-en-bout.md)
-- Tests automatisés (aucun MISP ni Wazuh nécessaire) :
+- Tests automatisés:
 
 ```bash
 pip install -r requirements-dev.txt
@@ -147,8 +141,7 @@ python -m pytest -q tests
 ```
 
 Prérequis du lab : hôte de virtualisation, Docker, ~16 Go de RAM pour Wazuh + MISP
-(TheHive sur une VM séparée).
+.
 
-Journal de bord : [28/11](docs/journal/2026-11-28-remise-en-route-du-lab.md) ·
-[29/11](docs/journal/2026-11-29-export-et-integration-wazuh.md) ·
+
 historique des versions : [`CHANGELOG.md`](CHANGELOG.md).
